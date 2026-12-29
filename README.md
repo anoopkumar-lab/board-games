@@ -1,6 +1,6 @@
 # Board Game Box
 
-Eleven classic board games in one place: Snakes & Ladders, Ludo, Tic Tac Toe, Business, Checkers, Reversi, Four in a Row, Sea Battle, Mancala, Nine Men's Morris and Dots & Boxes.
+Twelve classic board games in one place: Snakes & Ladders, Ludo, Tic Tac Toe, Business, Carrom, Checkers, Reversi, Four in a Row, Sea Battle, Mancala, Nine Men's Morris and Dots & Boxes.
 
 Play against the computer at three levels, or pass one phone around. Each game keeps your place when you leave it. Once opened on GitHub Pages the app also works offline.
 

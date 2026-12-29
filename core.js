@@ -11,7 +11,7 @@ let g=null,st=null,gen=0,setup=false; // current game, its state, and a ticket t
 // ---- board size. K stretches a board downwards on tall phones; pieces keep their shape.
 const L2=id=>!["snakes","ludo","property","seabattle"].includes(id); // two-player boards also carry a name bar above and below
 let K=1,BW=360,WIDE=false,OWN=150;
-function measure(){const W=document.documentElement.clientWidth,H=innerHeight,ar=g.ar||1,dock=Math.max(g.dock||100,st.over?(L2(g.id)?236:g.id=="property"?222:158):0);WIDE=W>=900||W>H*1.15;
+function measure(){const W=document.documentElement.clientWidth,H=innerHeight,ar=g.ar||1,dock=Math.max(g.dock||100,st.over?(L2(g.id)?236:/property|carrom/.test(g.id)?g.id=="carrom"?290:222:158):0);WIDE=W>=900||W>H*1.15;
 if(WIDE){K=1;const a=g.wideAr||ar;BW=Math.max(240,Math.min(W-(W>=900?390:300),(H-62)/a,1000));return}
 const free=H-50-dock;BW=Math.max(Math.min(W-8,280),Math.min(W-8,free/ar));K=Math.max(1,Math.min(g.max||1,free/(BW*ar)));OWN=Math.max(130,Math.min(W*.5,H-50-BW-104))}
 const boardBox=(s,x='')=>`<div class="bd" style="width:${BW}px">${s}${x}</div>`;
@@ -55,9 +55,9 @@ function open(id){const x=GAMES.find(a=>a.id==id);if(!x)return home();shut();g=x
 const strip=(t,info,off=()=>0,x='')=>`<div class="strip ${x}">${st.P.map((p,i)=>`<div class="pl${i==t&&!st.over?' now':''}${off(i)?' off':''}" style="--c:${(g.cols||COL)[p.c]}"><b>${esc(who(i))}</b><span>${info(i)}</span></div>`).join('')}</div>`;
 function paint(){if(!st||setup)return;measure();const f=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.k,sc=$('.log')?.scrollTop;
 $('#app').innerHTML=topBar((g.undo?`<button class="ic" data-a="undo" aria-label="Undo" ${g.canUndo()?'':'disabled'}>${icon('undo')}</button>`:'')+`<button class="ic" data-a="again" aria-label="New game">${icon('new')}</button>`)+`<div class="play ${WIDE?"wide":"tall"}">${g.view()}</div>`;
-if(f)$(`[data-k="${f}"]`)?.focus({preventScroll:true});if(sc)$('.log').scrollTop=sc}
-const wonView=()=>{const o=st.over;return `<div class="won"><h2>${o.w.length==1?verb(o.w[0],'win!','wins!'):"It's a draw"}</h2><p>${o.msg||''}</p><div class="btns"><button class="btn" data-a="rematch">Play again</button><button class="btn alt" data-a="change">Change players</button></div></div>`};
-function finish(w,msg){st.over={w,msg};if(w.length==1&&!st.P[w[0]].bot)S.wins[g.id]=(S.wins[g.id]||0)+1;keep();const human=w.some(i=>!st.P[i].bot);snd(human?'win':'lose');paint();$('#say').textContent=w.length==1?who(w[0])+' won':'Draw';
+if(f)$(`[data-k="${f}"]`)?.focus({preventScroll:true});if(sc)$('.log').scrollTop=sc;g.after&&g.after()}
+const wonView=()=>{const o=st.over;return `<div class="won"><h2>${o.title?o.title:o.w.length==1?verb(o.w[0],'win!','wins!'):"It's a draw"}</h2><p>${o.msg||''}</p><div class="btns"><button class="btn" data-a="rematch">Play again</button><button class="btn alt" data-a="change">Change players</button></div></div>`};
+function finish(w,msg,title){st.over={w,msg,title};if(w.length==1&&!st.P[w[0]].bot)S.wins[g.id]=(S.wins[g.id]||0)+1;keep();const human=w.some(i=>!st.P[i].bot);snd(human?'win':'lose');paint();$('#say').textContent=w.length==1?who(w[0])+' won':'Draw';
 if(human&&w.length==1){const d=document.createElement('div');d.className='conf';d.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${(i*37)%100}%;background:${COL[i%4]};animation-delay:${(i%9)*.09}s"></i>`).join('');$('#app').append(d)}}
 const ACT={home(){history.length>1&&location.hash?(location.hash=''):home()},open(v){location.hash=v},shut,
 mute(){S.mute=!S.mute;save();document.querySelectorAll('[data-a=mute]').forEach(b=>b.outerHTML=muteBtn());snd('place')},
