@@ -2,7 +2,7 @@
 const {chromium}=require(process.env.PW||'playwright-core');
 (async()=>{const[,,url,out]=process.argv,b=await chromium.launch({executablePath:process.env.CHROME,args:['--no-sandbox']}),errs=[],only=process.argv[4];
 const IDS=['snakes','ludo','tictactoe','property','checkers','reversi','four','seabattle','mancala','morris','dots'].filter(i=>!only||only.split(',').includes(i));
-const page=async(vp={width:390,height:844})=>{const p=await(await b.newContext({viewport:vp})).newPage();p.on('pageerror',e=>errs.push(p._n+' '+e.stack));p.on('console',m=>m.type()=='error'&&!/favicon/.test(m.location().url)&&errs.push(m.text()));return p};
+const page=async(vp={width:360,height:708})=>{const p=await(await b.newContext({viewport:vp})).newPage();p.on('pageerror',e=>errs.push(p._n+' '+e.stack));p.on('console',m=>m.type()=='error'&&!/favicon/.test(m.location().url)&&errs.push(m.text()));return p};
 const wide=async(p,n)=>{const w=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);if(w>0)errs.push(n+' too wide by '+w)};
 if(!only||only.includes('home')){const p=await page();p._n='home';await p.goto(url);await p.waitForTimeout(500);await p.screenshot({path:out+'/home.png',fullPage:true});await wide(p,'home');for(const[w,h]of[[1280,900],[768,1000],[360,640]]){await p.setViewportSize({width:w,height:h});await p.waitForTimeout(150);await wide(p,'home'+w);await p.screenshot({path:`${out}/home${w}.png`,fullPage:true})}}
 await Promise.all(IDS.map(async id=>{const p=await page();p._n=id;try{

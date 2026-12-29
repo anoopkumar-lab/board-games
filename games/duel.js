@@ -11,10 +11,11 @@ return pick}
 return{best}})();
 function duel(L){let sel=[],show=null,busy=false,last=null;
 const human=()=>!st.P[st.s.t].bot;
-const G=Object.assign({seats:[2,2,2],undo(){do st.s=st.hist.pop();while(st.hist.length&&st.P[st.s.t].bot);last=null;sel=[];busy=false;gen++;keep();paint();G.tick()},canUndo:()=>!!st.hist&&st.hist.some(h=>!st.P[h.t].bot)&&!st.over,
+const G=Object.assign({seats:[2,2,2],dock:154,undo(){do st.s=st.hist.pop();while(st.hist.length&&st.P[st.s.t].bot);last=null;sel=[];busy=false;gen++;keep();paint();G.tick()},canUndo:()=>!!st.hist&&st.hist.some(h=>!st.P[h.t].bot)&&!st.over,
 start(s){s.s=L.init(s.o,s.first);s.hist=[]},enter(){sel=[];show=null;busy=false;last=st.last||null;auto()},
 view(){const s=show||st.s,ms=!busy&&!st.over&&human()?L.moves(st.s):[],ok=ms.filter(m=>sel.every((x,i)=>m.k[i]==x));const hot=new Set(ok.map(m=>String(m.k[sel.length]))),from=new Set(ms.map(m=>String(m.k[0])));
-return `<div class="bd">${L.draw(s,{sel,hot,from,last:busy=='frames'?null:last,ok,anim:busy=='anim',P:st.P,o:st.o,a:k=>`data-k="${k}" tabindex="0" role="button"`})}</div><div class="side">${strip(st.s.t,i=>L.info(s,i))}${st.over?wonView():`<p class="msg">${turnText(st.s.t)}</p><p class="sub">${human()&&!busy?L.hint(st.s,sel)||'':esc(st.s.note?st.s.note:'')}</p>`}</div>`},
+const card=i=>`<div class="rail"><div class="pl${i==st.s.t&&!st.over?' now':''}" style="--c:${L.cols[st.P[i].c]}"><b>${esc(who(i))}</b><span>${L.info(s,i)}</span></div></div>`;
+return `${WIDE?'':card(1)}${boardBox(L.draw(s,{sel,hot,from,last:busy=='frames'?null:last,ok,anim:busy=='anim',P:st.P,o:st.o,a:k=>`data-k="${k}" tabindex="0" role="button"`}))}${WIDE?'':card(0)}<div class="side">${WIDE?strip(st.s.t,i=>L.info(s,i)):''}${st.over?wonView():`<p class="msg">${turnText(st.s.t)}</p><p class="sub">${human()&&!busy?L.hint(st.s,sel)||'':esc(st.s.note?st.s.note:'')}</p>`}</div>`},
 tick(){const e=L.end(st.s);if(e)return later(()=>finish(e.w<0?[0,1]:[e.w],e.why),350);if(!human()){busy='think';later(()=>{const m=Think.best(L,st.s,st.lv);busy=false;go(m)},420)}},
 tap(k){if(busy||!human())return;const ms=L.moves(st.s),fit=s=>ms.filter(m=>s.every((x,i)=>m.k[i]==x));k=String(k);let s=[...sel,k];if(sel.length&&sel[sel.length-1]==k&&!fit(s).length){sel=[];auto();return paint()}if(!fit(s).length)s=[k];const f=fit(s);if(!f.length){sel=[];auto();snd('no');return paint()}
 if(f.length==1&&f[0].k.length==s.length){sel=[];return go(f[0])}sel=s;snd('hop');paint()},act:{}},L);
