@@ -1,4 +1,4 @@
-// Property Trader rules only, no drawing, so they can be tested on their own.
+// Business rules only, no drawing, so they can be tested on their own.
 const Prop=(()=>{
 const city=(n,c,g,p)=>({k:'city',n,c,g,p}),rail=(n,c)=>({k:'rail',n,c,g:8,p:2000});
 const SP=[{k:'start',n:'Start',c:'START'},city('Guwahati','GAU',0,600),{k:'card',n:'Tea stall news',c:'NEWS'},city('Shillong','SHL',0,700),{k:'tax',n:'Income tax',c:'TAX',p:1500},rail('Eastern Express','EAST'),city('Puri','PURI',1,1000),city('Bhubaneswar','BBI',1,1200),
