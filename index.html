@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Board Game Box</title>
+<meta name="claude:search" content="Ten classic board games in one place: Snakes and Ladders, Ludo, Property Trader (an Indian city buying and renting game like Monopoly), Checkers, Reversi, Four in a Row, Sea Battle, Mancala, Nine Men's Morris and Dots and Boxes. Pick a game, choose computer opponents or pass one phone around, and play on an illustrated board. Royal blue table with cream, red, yellow and green pieces.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#1d43a8"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<div id="veil" hidden><section id="sheet" role="dialog" aria-modal="true" tabindex="-1"></section></div>
+<p id="say" aria-live="polite"></p>
+<script src="draw.js"></script>
+<script src="core.js"></script>
+<script src="games/snakes.js"></script>
+<script src="games/ludo.js"></script>
+<script src="games/property-rules.js"></script>
+<script src="games/property.js"></script>
+<script src="games/duel.js"></script>
+<script src="games/checkers.js"></script>
+<script src="games/reversi.js"></script>
+<script src="games/four.js"></script>
+<script src="games/seabattle.js"></script>
+<script src="games/mancala.js"></script>
+<script src="games/morris.js"></script>
+<script src="games/dots.js"></script>
+<script>boot();if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body>
+</html>
